@@ -1,0 +1,11 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,483 orders | 699180.00 sales | 244662.88 profit | 34.99% margin | 8.07% returns,483 orders | 699180.00 sales | 244662.88 profit | 34.99% margin | 8.07% returns,PASS,"input/task2/totals.csv and browser-checks.csv, initial load"
+T02,Missing or empty input,Missing input file | Empty input file | No transaction rows,Missing input file | Empty input file | No transaction rows,PASS,"Temporary missing, empty and header-only files. See missing_test() in validate.py."
+T03,Constraint violation,Unexpected return flag on row 2,Unexpected return flag on row 2,PASS,Temporary copy with returned set to 2. Only 0 and 1 are valid. See violation_test().
+T04,North filter,126 orders | 177930.00 sales | 64348.53 profit | 36.17% margin | 8.73% returns,126 orders | 177930.00 sales | 64348.53 profit | 36.17% margin | 8.73% returns,PASS,Task 2 by-region.csv and North browser export
+T05,Manual subset,2 orders | 960.00 sales | 452.60 profit | 47.15% margin | 0.00% returns,2 orders | 960.00 sales | 452.60 profit | 47.15% margin | 0.00% returns,PASS,March / South / Accessories. ORD-0371 and ORD-0364. See the Manual tab.
+T06,Two returned orders,2 orders | 0.00 sales | 0.00 profit | N/A margin | 100.00% returns,2 orders | 0.00 sales | 0.00 profit | N/A margin | 100.00% returns,PASS,February / East / Accessories. ORD-0029 and ORD-0232.
+T07,No matching orders,0 orders | 0.00 sales | 0.00 profit | N/A margin | N/A returns,0 orders | 0.00 sales | 0.00 profit | N/A margin | N/A returns,PASS,May / West / Office. Empty sums are zero. The UI hides the numbers and disables export.
+T08,Browser interactions and reset,"9 browser observations agree, reset restores 483 orders","9 browser observations agree, reset restores 483 orders",PASS,browser-checks.csv records the actual UI run including the reset and no-data actions.
+T09,All filter comparisons,150 combinations matched Task 2,150 combinations matched Task 2,PASS,reconciliation.csv and observed.json. Amounts reconciled to cents and rates to ten places.
+T10,Excel evidence,"All and North match, 150 KPI rows agree, manual calculation matches","All and North match, 150 KPI rows agree, manual calculation matches",PASS,"Dashboard_Validation.xlsx, Template, Checks and Manual sheets"

@@ -1,0 +1,54 @@
+Retail profitability | Task 3 | Synthetic data
+Amounts in currency units (CU).
+
+T01 PASS  Normal input
+Expected  483 orders | 699180.00 sales | 244662.88 profit | 34.99% margin | 8.07% returns
+Observed  483 orders | 699180.00 sales | 244662.88 profit | 34.99% margin | 8.07% returns
+Evidence  input/task2/totals.csv and browser-checks.csv, initial load
+
+T02 PASS  Missing or empty input
+Expected  Missing input file | Empty input file | No transaction rows
+Observed  Missing input file | Empty input file | No transaction rows
+Evidence  Temporary missing, empty and header-only files. See missing_test() in validate.py.
+
+T03 PASS  Constraint violation
+Expected  Unexpected return flag on row 2
+Observed  Unexpected return flag on row 2
+Evidence  Temporary copy with returned set to 2. Only 0 and 1 are valid. See violation_test().
+
+T04 PASS  North filter
+Expected  126 orders | 177930.00 sales | 64348.53 profit | 36.17% margin | 8.73% returns
+Observed  126 orders | 177930.00 sales | 64348.53 profit | 36.17% margin | 8.73% returns
+Evidence  Task 2 by-region.csv and North browser export
+
+T05 PASS  Manual subset
+Expected  2 orders | 960.00 sales | 452.60 profit | 47.15% margin | 0.00% returns
+Observed  2 orders | 960.00 sales | 452.60 profit | 47.15% margin | 0.00% returns
+Evidence  March / South / Accessories. ORD-0371 and ORD-0364. See the Manual tab.
+
+T06 PASS  Two returned orders
+Expected  2 orders | 0.00 sales | 0.00 profit | N/A margin | 100.00% returns
+Observed  2 orders | 0.00 sales | 0.00 profit | N/A margin | 100.00% returns
+Evidence  February / East / Accessories. ORD-0029 and ORD-0232.
+
+T07 PASS  No matching orders
+Expected  0 orders | 0.00 sales | 0.00 profit | N/A margin | N/A returns
+Observed  0 orders | 0.00 sales | 0.00 profit | N/A margin | N/A returns
+Evidence  May / West / Office. Empty sums are zero. The UI hides the numbers and disables export.
+
+T08 PASS  Browser interactions and reset
+Expected  9 browser observations agree, reset restores 483 orders
+Observed  9 browser observations agree, reset restores 483 orders
+Evidence  browser-checks.csv records the actual UI run including the reset and no-data actions.
+
+T09 PASS  All filter comparisons
+Expected  150 combinations matched Task 2
+Observed  150 combinations matched Task 2
+Evidence  reconciliation.csv and observed.json. Amounts reconciled to cents and rates to ten places.
+
+T10 PASS  Excel evidence
+Expected  All and North match, 150 KPI rows agree, manual calculation matches
+Observed  All and North match, 150 KPI rows agree, manual calculation matches
+Evidence  Dashboard_Validation.xlsx, Template, Checks and Manual sheets
+
+10/10 tests passed

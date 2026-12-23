@@ -1,0 +1,10 @@
+action,month,region,category,net_sales_cu,gross_profit_cu,margin,return_rate,observation
+Initial load,All,All,All,699180.00,244662.88,34.99%,8.07%,483 orders and all charts visible
+Choose North and Profit,All,North,All,177930.00,64348.53,36.17%,8.73%,Office leads Electronics by 922.56 CU in profit
+Check totals and export,All,North,All,177930.00,64348.53,36.17%,8.73%,The download showed 126 orders and 11 returns. All differences in the dialog were zero.
+Choose manual subset,2026-03,South,Accessories,960.00,452.60,47.15%,0.00%,2 orders and zero differences
+Returns only,2026-02,East,Accessories,0.00,0.00,N/A,100.00%,Zero sales with an undefined margin
+No data,2026-05,West,Office,—,—,—,—,No orders match these filters. Export CSV disabled.
+Show all orders,All,All,All,699180.00,244662.88,34.99%,8.07%,All KPIs restored
+Month and region,2026-03,North,All,57480.00,18981.36,33.02%,5.88%,Both filters applied
+Reset filters,All,All,All,699180.00,244662.88,34.99%,8.07%,All controls restored and Margin selected
